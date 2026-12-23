@@ -377,8 +377,9 @@ func strike(move_name: String) -> bool:
 		var one := target()
 		hit = [one if one in hit else hit[0]]
 	for foe in hit:
+		var was := foe.alive
 		blow(foe, move_name, (foe.at - peppu.at).normalized())
-		if not foe.alive and foe != _fresh:                  # every Husk Boy has one on him somewhere
+		if was and not foe.alive and foe != _fresh:          # every Husk Boy has one on him somewhere
 			peppu.pocket(1)
 	return _strike_things(move_name, reach) or not hit.is_empty()
 
@@ -392,7 +393,7 @@ func _strike_things(move_name: String, reach: float) -> bool:
 		if near.distance_to(peppu.at) > reach - 0.9 or absf(angle_difference(peppu.heading, way.angle())) > 0.8:
 			continue
 		if b.kind == "cow":
-			_slap_the_cow(b)
+			_slap_the_cow()
 			return true
 		_smash(b)
 		peppu.gain(6)
@@ -401,9 +402,8 @@ func _strike_things(move_name: String, reach: float) -> bool:
 	return false
 
 
-func _slap_the_cow(b: Dictionary) -> void:
+func _slap_the_cow() -> void:
 	stats.cow += 1
-	_hud.slam(CorridorLines.COW[(stats.cow - 1) % 3], on_screen(b.nodes[0].position + Vector3(0, 1.8, 0)), 46, CorridorHud.CREAM, 1.3, 0.0)
 	Sound.play("moo")
 
 
@@ -474,7 +474,7 @@ func blow(foe: Foe, move_name: String, way: Vector2) -> void:
 	peppu.gain(move.mass)
 	if OWN.has(move_name):
 		stats.hits += 1
-	blood.spill(foe.position + Vector3(0, 1.3, 0), way, 1.5 if killed else (0.9 if big else 0.4))
+	blood.spill(foe.position + Vector3(0, 1.3, 0), way, 1.5 if killed else (0.9 if big or move_name == "coconut" else 0.45))
 	peppu.shake(move.shake * (1.5 if killed else 1.0), 0.32 if big else 0.18)
 	peppu.kick(9 if big else 3)
 	var sound: String = {"light3": "punch", "heavy": "heavy", "launch": "launch", "spoken": "heavy", "return": "heavy",

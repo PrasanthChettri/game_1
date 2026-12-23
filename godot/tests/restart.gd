@@ -54,6 +54,7 @@ func _watch() -> void:
 	print("ok: fresh start" if fresh else "FAILED: left over from the last take: %s" % [[held, now.age, now.golden, now.foes.size(), crowd,
 		now.peppu.mass, now.peppu.coconuts, now.over, now.takes]])
 	now.queue_free()
+	await process_frame                              # it has one more tick to make a noise in
 	root.get_node("Sound").hush()
 	for i in 5:
 		await process_frame

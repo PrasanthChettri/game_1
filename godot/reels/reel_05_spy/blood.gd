@@ -6,9 +6,11 @@ extends Node3D
 const SPLATS := 140                   # that can lie about at once; then the oldest is used again
 const DROPS := 160
 const FALL := 10.0
-const BURST := 0.16                   # seconds
+const BURST := 0.24                   # seconds
+const PULL := 1.3                     # metres towards the eye: people and coconuts are drawn 0.6 nearer than they are
 const RED := Color(0.94, 0.03, 0.06)
 
+var _dice := RandomNumberGenerator.new()               # its own, so that how blood looks never changes how a fight goes
 var _looks: Array[StandardMaterial3D] = []
 var _bursting: Array[StandardMaterial3D] = []         # the same, turned to the camera
 var _splats: Array[MeshInstance3D] = []
@@ -64,18 +66,23 @@ func _look(i: int) -> StandardMaterial3D:
 
 ## Somebody has been hit at `where`, by a blow going `way`. much: 0.3 for a slap, 1.5 for the last one he takes.
 func spill(where: Vector3, way: Vector2, much: float) -> void:
+	var eye := get_viewport().get_camera_3d().global_position
+	var far := eye.distance_to(where)
+	var near := 1 - minf(PULL / maxf(far, 0.01), 0.6)        # moved along the line of sight, it stays where it was in the picture
+	var grow := clampf(far / 3.5, 1, 2.2)                    # to be seen from the other end of a corridor, on 240 lines
+	where = eye + (where - eye) * near
 	for i in int(5 + 20 * much):
 		if _drops.size() >= DROPS:
 			break
-		var out := Vector3(way.x, 0, way.y) * randf_range(0.3, 4.5) * (0.7 + 0.5 * much)
-		var loose := Vector3(randf_range(-1, 1), randf_range(-0.2, 1.3), randf_range(-1, 1)) * (1.4 + 1.3 * much)
-		_drops.append({"at": where, "vel": out + loose, "size": randf_range(0.012, 0.034) * (0.8 + 0.4 * much)})
+		var out := Vector3(way.x, 0, way.y) * _dice.randf_range(-1.6, 4.5) * (0.7 + 0.5 * much)       # some of it back at Peppu
+		var loose := Vector3(_dice.randf_range(-1, 1), _dice.randf_range(-0.2, 1.3), _dice.randf_range(-1, 1)) * (1.4 + 1.3 * much)
+		_drops.append({"at": where, "vel": out + loose, "size": _dice.randf_range(0.012, 0.034) * (0.8 + 0.4 * much) * sqrt(grow)})
 	var burst := MeshInstance3D.new()
 	burst.mesh = QuadMesh.new()
-	burst.material_override = _bursting.pick_random()
+	burst.material_override = _bursting[_dice.randi() % 4]
 	burst.position = where
 	add_child(burst)
-	_bursts.append({"node": burst, "age": 0.05, "size": 0.55 + 0.75 * much})
+	_bursts.append({"node": burst, "age": 0.05, "size": (0.55 + 0.75 * much) * near * grow})
 	update(0.0)                                              # to be seen at once: a hit-stop may be about to begin
 
 
@@ -119,12 +126,12 @@ func _splat(where: Vector3, facing: Vector3, drop: float) -> void:
 	var lift := 0.004 + 0.0006 * (_next % 12)                # so that two of them never fight for the same depth
 	_next = (_next + 1) % SPLATS
 	var up := Vector3.UP if facing.y == 0 else Vector3.RIGHT
-	var turned := Basis.looking_at(-facing, up).rotated(facing, randf() * TAU)
+	var turned := Basis.looking_at(-facing, up).rotated(facing, _dice.randf() * TAU)
 	if facing.y > 0:
 		where.y = 0
 	elif facing.y < 0:
 		where.y = VaultSet.HIGH
-	splat.transform = Transform3D(turned.scaled_local(Vector3.ONE * drop * randf_range(11, 22)), where + facing * lift)
+	splat.transform = Transform3D(turned.scaled_local(Vector3.ONE * drop * _dice.randf_range(11, 22)), where + facing * lift)
 	splat.visible = true
 
 

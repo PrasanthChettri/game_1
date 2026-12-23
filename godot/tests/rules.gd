@@ -12,7 +12,7 @@ func _ready() -> void:
 			"coconut_comes_back", "dodge_a_coconut", "coconut_hits_peppu", "charge_beats_a_parry", "charge_meets_the_wall",
 			"charge_shrugs_off_coconuts", "dazed_counts_double", "extra_in_the_air", "nothing_passes_through", "low_frame_rate",
 			"empty_hands", "holding_goes_on_throwing", "quiet_knockout", "guard_turned_away", "fan_after_the_bgm", "crates_are_cover",
-			"heap_is_picked_up", "knockout_by_hand_pays", "blood_but_no_words", "speech_drops_coconuts"]:
+			"heap_is_picked_up", "knockout_by_hand_pays", "knockout_pays_once", "blood_is_in_front", "blood_but_no_words", "speech_drops_coconuts"]:
 		seed(1)
 		await _fresh_set()
 		await call(rule)
@@ -316,12 +316,39 @@ func knockout_by_hand_pays() -> void:
 	_check(not foe.alive and _reel.peppu.coconuts == had + 1, "a knockout by hand gives a coconut")
 
 
+func knockout_pays_once() -> void:
+	var foe := _foe("husk", 5.3)
+	foe.health = 1
+	await _press("light")
+	await _ticks(20)
+	var had := _reel.peppu.coconuts
+	for i in 3:                                          # he is beaten, but still in the air and in reach
+		foe.position = Vector3(5.3, 1.0, 0)
+		foe.vel = Vector3.ZERO
+		_reel.strike("heavy")
+	_check(foe.state == "air" and _reel.peppu.coconuts == had, "a man who is already beaten has no more coconuts to give")
+
+
+## Sprites are drawn nearer than they stand (painted_sprite.gdshader), and blood must be nearer still.
+func blood_is_in_front() -> void:
+	for x: float in [5.3, 9.0, 16.0]:
+		var foe := _foe("husk", x)
+		_reel.blow(foe, "light1", Vector2.RIGHT)
+		var eye := _reel.peppu.camera.global_position
+		var burst: Node3D = _reel.blood._bursts[-1].node
+		var chest := foe.position + Vector3(0, 1.3, 0)
+		var pull: float = 0.6
+		_check(eye.distance_to(burst.global_position) < eye.distance_to(chest) - minf(pull, eye.distance_to(chest) * 0.5),
+			"blood shows in front of a man %.0f metres away" % (x - 4))
+
+
 func blood_but_no_words() -> void:
 	var foe := _foe("husk", 5.4)
 	_reel.blow(foe, "heavy", Vector2.RIGHT)
 	await _ticks(70)
 	_check(_reel.blood.splats() > 3, "a blow leaves blood on the set")
-	_check(_reel._hud._slams.is_empty() and _reel._hud._barks.is_empty(), "and nothing written on the screen")
+	_reel._slap_the_cow()
+	_check(_reel._hud._slams.is_empty() and _reel._hud._barks.is_empty(), "and nothing written on the screen, by the cow either")
 
 
 func speech_drops_coconuts() -> void:

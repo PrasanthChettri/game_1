@@ -24,6 +24,7 @@ static func create(in_reel: Corridor, from: Vector3, velocity: Vector3, blow := 
 	var c := Coconut.new()
 	c.wear("brawl_props")
 	c.play("half" if blow == "half" else "coconut", 1.6)
+	c.scale = Vector3.ONE * (0.5 if blow == "half" else 0.75)
 	c.reel = in_reel
 	c.position = from
 	c.vel = velocity

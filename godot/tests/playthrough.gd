@@ -53,6 +53,7 @@ func _ready() -> void:
 	var ok: bool = only_slaps or reel.over == "won" and reel.stats.spoken > 0 and reel.golden and stuck == 0 and pad
 	print("%s: %s at x %.0f after %.0f s, health %.0f, stuck %d, pad %s, %s" % ["ok" if ok else "FAILED", reel.over, reel.peppu.at.x, reel.age, reel.peppu.health, stuck, pad, reel.stats])
 	reel.queue_free()
+	await get_tree().process_frame                       # it has one more tick to make a noise in
 	Sound.hush()
 	for i in 5:                                          # let the voices stop, or Godot reports them as leaks
 		await get_tree().process_frame
