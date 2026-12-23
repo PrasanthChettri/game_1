@@ -1,4 +1,4 @@
-"""Paints the studio vault for the first-person reels: tileable walls, floor and ceiling, and Peppu's own hands.
+"""Paints the studio vault for the first-person reels: tileable walls, floor and ceiling, stage blood, and Peppu's own hands.
 
     python -m bake.vault            # everything, into assets/vault/
     python -m bake.vault wall       # only these
@@ -207,6 +207,34 @@ def shutter():
     return shaded(paint(mottled(s, 12), 61))
 
 
+def blood():
+    """Four splats in a square, 256 pixels each: bright red, wet, and fooling nobody. Returns (rgb, alpha)."""
+    side = 512                                 # drawn at twice the size
+    s = pygame.Surface((side * 2, side * 2), pygame.SRCALPHA)
+    s.fill((214, 6, 16, 0))
+    for k in range(4):
+        dice, mid = rng(70 + k), np.array([side * (k % 2 + 0.5), side * (k // 2 + 0.5)])
+        size = (92, 74, 104, 60)[k]
+        shapes = [(mid + dice.normal(0, size * 0.34, 2), size * dice.uniform(0.5, 0.85)) for _ in range(9)]
+        for i in range(17):                    # fingers, each thinning out to a drop
+            way = 2 * np.pi * (i + dice.uniform(-0.35, 0.35)) / 17
+            far, fat = dice.uniform(1.2, 2.25) * size, dice.uniform(0.09, 0.2) * size
+            for step in np.linspace(0.3, 1, 26):
+                shapes.append((mid + far * step * np.array([np.cos(way), np.sin(way)]), fat * (1.25 - step)))
+            shapes.append((mid + far * np.array([np.cos(way), np.sin(way)]), fat * dice.uniform(0.6, 1.1)))
+        for _ in range(13):                    # and some that got away
+            way, far = dice.uniform(0, 2 * np.pi), min(dice.uniform(1.8, 2.7) * size, side * 0.45)
+            shapes.append((mid + far * np.array([np.cos(way), np.sin(way)]), dice.uniform(4, 13)))
+        for grow, shift, colour in ((1, 0, (188, 0, 22)), (0.86, -3, (240, 10, 16))):       # a darker rim below
+            for at, r in shapes:
+                pygame.draw.circle(s, colour, (at + (0, shift)).tolist(), max(2, r * grow))
+        for at, r in shapes[:9:3]:             # where the lamp shows in it
+            pygame.draw.ellipse(s, (255, 150, 138), (*(at - (r * 0.55, r * 0.6)).tolist(), r * 0.55, r * 0.2))
+    rgb, a = oil.to_arrays(s)
+    rgb, a = oil.paint(rgb, a, strokes=(16, 8, 5), seed=7, jitter=0.03, accent=0.0, relief=0.25, loose=0.5)
+    return oil.shrink(rgb, a, 2)
+
+
 # -- the only part of himself that Peppu can see ----------------------------------------------
 HANDS = {"open": (55, dict(palm_r=1)), "fist": (20, dict())}      # name -> (turned about the forearm, pose)
 
@@ -225,12 +253,12 @@ def hand(name):
     return oil.shrink(rgb, a, 2)
 
 
-PICTURES = dict(wall=wall, tunnel=tunnel, floor=floor, ceiling=ceiling, crate=crate, shutter=shutter)
+PICTURES = dict(wall=wall, tunnel=tunnel, floor=floor, ceiling=ceiling, crate=crate, shutter=shutter, blood=blood)
 
 
 def make(name):
-    img = hand(name[5:]) if name.startswith("hand_") else (PICTURES[name](), None)
-    oil.save(path("vault", name + ".png"), *img)
+    img = hand(name[5:]) if name.startswith("hand_") else PICTURES[name]()
+    oil.save(path("vault", name + ".png"), *(img if isinstance(img, tuple) else (img, None)))
     return name
 
 

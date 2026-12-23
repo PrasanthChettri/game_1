@@ -24,13 +24,14 @@ func _watch() -> void:
 		await process_frame
 	_tap(KEY_ESCAPE)
 	var age: float = current_scene.age
+	var crowd: int = current_scene.foes.size()
 	for i in 20:
 		await process_frame
 	var held: bool = current_scene.paused and current_scene.age == age
 	_tap(KEY_ESCAPE)
 	var lose := "lose" in OS.get_cmdline_user_args()
 	if lose:                                         # no bot this time: stand near a Husk Boy and take it
-		current_scene.peppu.at = Vector2(7, 0.6)
+		current_scene.peppu.at = Vector2(9, -0.6)          # in front of the one who turns about
 		current_scene.peppu.health = 1
 	while current_scene == null or current_scene.over.is_empty():
 		await process_frame
@@ -48,9 +49,10 @@ func _watch() -> void:
 			break
 	await process_frame
 	var now := current_scene
-	var fresh: bool = now.age < 1 and not now.golden and now.foes.size() == 13 and now.peppu.mass == 0 and now.over == "" and held \
+	var fresh: bool = now.age < 1 and not now.golden and now.foes.size() == crowd and now.peppu.coconuts + now.stats.thrown == 3 and now.peppu.mass == 0 and now.over == "" and held \
 		and now.takes == (2 if lose else 1) and root.get_node("Sound")._duck == 1.0
-	print("ok: fresh start" if fresh else "FAILED: left over from the last take")
+	print("ok: fresh start" if fresh else "FAILED: left over from the last take: %s" % [[held, now.age, now.golden, now.foes.size(), crowd,
+		now.peppu.mass, now.peppu.coconuts, now.over, now.takes]])
 	now.queue_free()
 	root.get_node("Sound").hush()
 	for i in 5:

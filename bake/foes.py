@@ -378,6 +378,8 @@ def thug(pose, kind="husk"):
             m.limb(q(0.128, y * 0.008, -0.056 + lift * 0.4), q(0.106, y * 0.056, -0.068 + lift), 0.011 * z, 0.008 * z, HAIR, k=0.006)
             m.limb(q(0.106, y * 0.056, -0.068 + lift), q(0.098, y * 0.072, -0.052 + lift), 0.008 * z, 0.004 * z, HAIR, k=0.006)
     at, d = grip(j, pose, t, grow)
+    if pose.get("hold"):
+        coconut(m, j.ha_r + j.Rf_r @ vec(0.03, 0, -0.17), 0.125, j.Rf_r)
     if not pose.get("empty"):
         if big:                                              # the stalk of a palm frond, thick end out
             loose(m.limb(at - d * 0.16, at + d * 0.30, 0.036, 0.044, WOOD))

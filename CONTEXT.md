@@ -9,6 +9,10 @@ Words this project uses, and the ones it avoids.
 - **Brawl**: the side-on fight mode, with depth. A **Fight** is the description of one brawl: arena, waves, boss.
 - **Velu**: the player. (Avoid: player, character. `you` in code is Velu's body in a scene; `Hero` is what he carries between scenes.)
 - **Husk Boys**: Coconut Kesavan's gang. On foot a **husk** (thin) or **tank** (large); their vehicle is a **jeep**. (Avoid: goon, enemy. Collectively, in a brawl, **foes**.)
+- **Throw**: Peppu's shooting: a **coconut** before the BGM, a **fan** of five half shells after it. What lies on the floor to be picked up is a **heap**. (Avoid: ammo, bullet, gun.)
+- **Parry**: meet a blow at the last moment. A swing leaves the foe dazed; a coconut goes back to its thrower. (Avoid: block, counter.)
+- **Dazed**: seeing stars, and taking double. (Avoid: stunned.)
+- **Husk, thrower, charger**: the three kinds of foe in Reel 5: one swings, one throws, one runs. A **guard** is any of them who has not noticed Peppu yet.
 - **Extra**: a civilian. Extras are never hurt: they dive clear, or fly, land on their feet and are delighted. (Avoid: ped, NPC.)
 - **Borrow**: take a vehicle. (Avoid: steal, hijack.)
 - **Goal**: one step of the mission. **Bark**: a short line above someone's head. **Notice**: the statutory warning in the corner.

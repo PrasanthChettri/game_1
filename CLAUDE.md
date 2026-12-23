@@ -88,11 +88,14 @@ mass/cast.py (contract) -> bake/* -> assets/ -> mass/ (pygame)
 - Autoloads: `Controls` (`core/controls.gd`, actions for keyboard, mouse and gamepad, set up in code rather than in project settings) and `Sound` (`core/audio_mgr.gd`).
 - `SpriteAtlas` reads the baked tables. `PaintedSprite` is a `Sprite3D` that shows whichever painted heading the camera should see. pygame's (x, y, z up) is Godot's (x, z, y up), and headings run from +X towards +Z.
 - City sheets were painted from 30 degrees above and look wrong at head height. First-person and chase reels need `_eye` sheets.
-- In reel 5, `corridor.gd` is the referee (rules, turns, blows, story) and the other scripts are the people, the set and the hud. The world renders into a 426x240 `SubViewport` with the hud at full size on top; `golden` switches the film from grey to colour once the BGM is back.
+- In reel 5, `corridor.gd` is the referee (rules, turns, blows, coconuts, story) and the other scripts are the people, the coconut, the blood, the set and the hud. The world renders into a 426x240 `SubViewport` with the hud at full size on top; `golden` switches the film from grey to colour once the BGM is back.
 - A scene with a `rehearse()` method plays itself; tests, `film.tscn` and `pace.tscn` call it.
+- `tests/rules.gd` checks each rule of the fight on an empty set. `tests/playthrough.gd` measures balance: the bot must win using everything, and lose when it only slaps. Retune the foes against both.
 
 ## Content rules
 
-- Parody the genre's habits, never real stars or film titles. No jokes about caste, religion or accent; no gods, temples, party symbols or blood.
+- Parody the genre's habits, never real stars or film titles. No jokes about caste, religion or accent; no gods, temples or party symbols.
+- Blood: none in MASS ENTRY. HOT P has bright red, plainly fake stage blood (`blood.gd`), never on extras or the cow, and no gore.
+- HOT P never prints key prompts during play or comic words (DISHYUM!) when a blow lands. The user finds both tacky.
 - Extras are never hurt: they dive clear, or fly, land on their feet and are delighted.
 - Art looks like hand-painted Chennai cinema banners: visible brush strokes, hot low light, and shadows in violet, teal or wine, never black or grey.

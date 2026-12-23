@@ -1189,6 +1189,13 @@
      "loop": true,
      "dirs": 8,
      "contact": -1
+    },
+    "throw": {
+     "frames": 9,
+     "fps": 11,
+     "loop": false,
+     "dirs": 8,
+     "contact": 6
     }
    }
   },

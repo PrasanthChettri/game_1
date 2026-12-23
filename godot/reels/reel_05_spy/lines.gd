@@ -13,9 +13,6 @@ const CLEAR := [["PRODUCER", "Interval is in MINUTES! Through the shutter!"]]
 const COW := ["The cow has not noticed.", "The cow is on its lunch break.", "COW 2, YOU 0"]
 
 const TURN := ["My turn!", "Token number two!", "After me, you.", "One at a time, politely!"]
-const FLYING := ["I can see my house!", "Tell my wife I flew!", "AMMAAA!", "Is this overtime?", "Put me DOWN!"]
-const LANDED := ["I will lie here only.", "My back!", "Nice floor.", "Is it lunch?"]
-const NOISE := ["DISHYUM!", "DUMEEL!", "PALAAR!", "DAMAAL!", "GUMUK!", "TOINGG!", "DISHKYAON!"]
 const PUNCH := ["You brought a COCONUT to a CHUTNEY fight.", "I don't come late. TIME comes early.",
 	"Gravity asked my permission today. I said NO.", "Count to three. I will finish at TWO.",
 	"I am not in danger. Danger is in ME."]

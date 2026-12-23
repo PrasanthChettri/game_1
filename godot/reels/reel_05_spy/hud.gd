@@ -1,7 +1,8 @@
 class_name CorridorHud
 extends Control
-## Everything drawn at full resolution over the low-resolution film: bars, slammed words, barks,
+## Everything drawn at full resolution over the low-resolution film: bars, the crosshair, warnings, barks,
 ## the walkie-talkie, and the punch dialogue. Drawn afresh each frame, in the look of mass/ui.py.
+## It never says which key to press while the film runs, and never puts words to a blow.
 
 const SIZE := Vector2(1280, 720)
 const INK := Color8(24, 20, 34)
@@ -24,7 +25,9 @@ var _body: Font = load("res://assets/fonts/LibreBaskerville.ttf")
 var _caps: Font = load("res://assets/fonts/Oswald.ttf")
 var _portrait: Texture2D = load("res://assets/faces/velu.png")
 var _swash: Array[Texture2D] = [load("res://assets/ui/swash1.png"), load("res://assets/ui/swash2.png")]
+var _nuts := SpriteAtlas.sheet("brawl_props")
 var _slams: Array[Dictionary] = []
+var _warnings: Array[Dictionary] = []
 var _barks: Array[Dictionary] = []
 var _radio: Array = []                 # what the crew still has to say
 var _said := 0.0
@@ -51,11 +54,16 @@ func slam(word: String, where: Vector2, size_px := 80, fill := GOLD, life := 0.8
 		_slams.pop_front()
 
 
+## An attack is coming from him: "!" over his head, or a red "!!" if it cannot be parried. If he is out of the picture, at
+## the edge he is nearest to.
+func warn(who: Foe, red: bool) -> void:
+	_warnings.append({"who": who, "red": red, "age": 0.0})
+
+
 ## A short line above somebody's head.
 func bark(text: String, who: Node3D) -> void:
-	if _barks.any(func(b): return b.text == text):
+	if _barks:                                               # one at a time, politely
 		return
-	_barks = _barks.filter(func(b): return b.who != who)
 	_barks.append({"text": text, "who": who, "age": 0.0})
 
 
@@ -115,6 +123,9 @@ func _process(dt: float) -> void:
 	for s in _slams:
 		s.age += dt
 	_slams = _slams.filter(func(s): return s.age < s.life)
+	for w in _warnings:
+		w.age += dt
+	_warnings = _warnings.filter(func(w): return w.age < (0.8 if w.red else 0.5) and is_instance_valid(w.who) and w.who.busy_with_peppu())
 	for b in _barks:
 		b.age += dt
 	_barks = _barks.filter(func(b): return b.age < 1.7 and is_instance_valid(b.who))
@@ -133,6 +144,8 @@ func _process(dt: float) -> void:
 func _draw() -> void:
 	for b in _barks:
 		_draw_bark(b)
+	for w in _warnings:
+		_draw_warning(w)
 	for s in _slams:
 		var pop := 1 + 0.9 * maxf(0, 1 - s.age / 0.10)
 		_letters(s.word, s.at, s.size, s.fill, minf(1, (s.life - s.age) / 0.15), pop, s.tilt)
@@ -204,12 +217,41 @@ func _draw_status() -> void:
 		places.append((FACE.get_center() + way * FACE.size.x / 2) / _portrait.get_size())
 	draw_colored_polygon(round_face, Color.WHITE, places, _portrait)
 	draw_set_transform(Vector2.ZERO)
-	if full:
-		_prompt("special", "PUNCH DIALOGUE", Vector2(640, 560), 1 + 0.05 * pulse)
-	elif reel.age < 14 and not reel.golden:
-		_prompt("light", "Slap", Vector2(470, 590))
-		_prompt("heavy", "Heavy", Vector2(610, 590))
-		_prompt("launch", "Send him up", Vector2(775, 590))
+	_draw_coconuts()
+	_draw_crosshair()
+
+
+## What is left to throw: the next one, and how many.
+func _draw_coconuts() -> void:
+	var left := reel.peppu.coconuts
+	var c := _nuts.cell("half" if reel.golden else "coconut")
+	var size_px := Vector2(c[2], c[3]) * 0.9
+	draw_texture_rect(_swash[0], Rect2(1064, 616, 168, 76), false, Color(INK, 0.85))
+	draw_texture_rect_region(_nuts.texture, Rect2(Vector2(1110, 654) - size_px / 2, size_px), SpriteAtlas.region(c), Color(1, 1, 1, 1.0 if left else 0.35))
+	_letters(str(left), Vector2(1172, 652), 46, CREAM if left else RED)
+
+
+## Four strokes that open as he throws, and turn gold when somebody is in the way.
+func _draw_crosshair() -> void:
+	var middle := SIZE / 2
+	var gap := 9 + 16 * maxf(0, 1 - reel.peppu.thrown / 0.25)
+	var colour := GOLD if reel.aimed() else CREAM
+	if reel.peppu.coconuts == 0:
+		colour = Color(CREAM, 0.4)
+	for way: Vector2 in [Vector2.UP, Vector2.DOWN, Vector2.LEFT, Vector2.RIGHT]:
+		draw_line(middle + way * (gap - 2), middle + way * (gap + 13), Color(INK, colour.a), 7)
+	for way: Vector2 in [Vector2.UP, Vector2.DOWN, Vector2.LEFT, Vector2.RIGHT]:
+		draw_line(middle + way * gap, middle + way * (gap + 11), colour, 3)
+
+
+func _draw_warning(w: Dictionary) -> void:
+	var who: Foe = w.who
+	var where := reel.on_screen(who.position + Vector3(0, 2.25, 0))
+	if not where.is_finite() or where.x < 40 or where.x > 1240:
+		var side := angle_difference(reel.peppu.heading, (who.at - reel.peppu.at).angle())
+		where = Vector2(1200 if side > 0 else 80, 330)
+	var pop := 1 + 0.9 * maxf(0, 1 - w.age / 0.10)
+	_letters("!!" if w.red else "!", where.clamp(Vector2(60, 150), Vector2(1220, 560)), 104 if w.red else 84, RED if w.red else GOLD, 1.0, pop)
 
 
 ## A key cap with words beside it, centred.
@@ -273,8 +315,8 @@ func _draw_card() -> void:
 	if won:
 		var s := reel.stats
 		_plain("Peppu escapes towards Rocket Talkies. The bridge is on fire. That is Reel 7.", Vector2(640, 330), 24)
-		_plain("Time  %d:%02d      Sent flying  %d      Highest flight  %.1f m      Lost to the cow  %d      Takes  %d" % [
-			int(reel.age) / 60, int(reel.age) % 60, s.launched, s.highest, s.cow, Corridor.takes], Vector2(640, 400), 22, GOLD, _caps)
+		_plain("Time  %d:%02d      Coconuts that met somebody  %d      Parried  %d      Sent flying  %d      Lost to the cow  %d      Takes  %d" % [
+			int(reel.age) / 60, int(reel.age) % 60, s.hits, s.parried, s.launched, s.cow, Corridor.takes], Vector2(640, 400), 22, GOLD, _caps)
 	else:
 		_plain("Sir, you are the hero. The hero cannot lose.", Vector2(640, 330), 26)
 		_letters("TAKE %d" % (Corridor.takes + 1), Vector2(640, 410), 64)

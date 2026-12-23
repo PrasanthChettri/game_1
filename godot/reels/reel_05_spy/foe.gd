@@ -1,20 +1,30 @@
 class_name Foe
 extends PaintedSprite
-## A Husk Boy in the corridor, or Fresh P, who only stands there. The rules are the brawl's (mass/brawl/foes.py).
-## States: stand, approach, attack, hurt, air, down.
+## A Husk Boy in the corridor, or Fresh P, who only stands there. The rules began as the brawl's (mass/brawl/foes.py).
+## There are three kinds, and each asks for a different answer: a husk walks up and swings (parry him), a thrower keeps away
+## and throws coconuts (send them back, or take cover), a charger runs at Peppu and nothing stops him (dodge).
+## States: stand, approach, attack, throw, rev, charge, dazed, hurt, air, down.
 
 const RADIUS := 0.35
 const GRAVITY := 8.5                  # films have less of it
 const WINDUP := 0.42                  # playback speed of an attack until it lands
 const COMMITS := 0.46                 # the "!" is up this long before the blow
 const REACH := 1.9
-const DAMAGE := 8.0
+const DAMAGE := 12.0
+const REV := 0.75                     # seconds a charger scrapes the floor for before he runs
+const CHARGE := 9.0                   # metres a second
+const BREATH := 1.25                  # seconds he can run like that
+const RAM := 0.95                     # how near he passes to knock somebody over
+const LOOKS := {"husk": Color.WHITE, "thrower": Color(0.74, 1.0, 1.0), "charger": Color(1.0, 0.62, 0.52)}
+const HEALTH := {"husk": 36.0, "thrower": 30.0, "charger": 52.0}
 const ENCORES := 5                    # slaps that a man already out cold can be kept up with
 const HEADROOM := 1.7                 # how high feet can get before the ceiling objects
 
 var reel: Corridor
+var kind := "husk"
+var watch := []                       # headings a guard looks along in turn, until he notices Peppu; none: at Peppu
 var fights := true                    # Fresh P does not
-var health := 30.0
+var health := 36.0
 var alive := true
 var awake := false
 var state := "stand"
@@ -29,11 +39,17 @@ var _bowled: Array[Foe] = []
 var _bounces := 0
 var _juggles := 0
 var _hot := 0.0
+var _daze := 0.0                      # how long this one lasts
+var _dash := Vector2.ZERO
+var _met := false                     # this charge has already met Peppu
 var _shadow: MeshInstance3D
 
 
-static func create(where: Vector2, in_reel: Corridor, sheet_name := "husk_eye") -> Foe:
+static func create(where: Vector2, in_reel: Corridor, what := "husk", sheet_name := "husk_eye") -> Foe:
 	var f := Foe.new()
+	f.kind = what
+	f.health = HEALTH[what]
+	f.modulate = LOOKS[what]
 	f.wear(sheet_name)
 	f.play("idle")
 	f.reel = in_reel
@@ -59,9 +75,28 @@ func can_be_hit() -> bool:
 	return state == "air" and (alive or _juggles < ENCORES) or alive and state not in ["air", "down"]
 
 
+func busy() -> bool:
+	return state in ["approach", "attack", "rev", "charge"]
+
+
+## Whether a warning over his head still means something.
+func busy_with_peppu() -> bool:
+	return state in ["attack", "throw", "rev", "charge"]
+
+
+## Whether he notices Peppu now: from far off if he is looking that way, from close by if not.
+func notices() -> bool:
+	var way := reel.peppu.at - at
+	if reel.golden:
+		return way.length() < Corridor.HEARS
+	var looking := absf(angle_difference(heading, way.angle())) < 1.1
+	return way.length() < (Corridor.NOTICES if looking else Corridor.FEELS) and reel.sees(at, reel.peppu.at)
+
+
 func enter(next: String, show := "", speed := 1.0) -> void:
 	state = next
 	clock = 0.0
+	_warned = false
 	if show:
 		play(show, speed, true)
 
@@ -70,7 +105,12 @@ func update(dt: float) -> void:
 	tick(dt)
 	clock += dt
 	_hot = maxf(0.0, _hot - dt)
-	set_instance_shader_parameter("flash", Color(1, 0.96, 0.85, 0.22 if _hot > 0 else 0.0))
+	var glow := Color(1, 0.12, 0.10, 0.35 if _hot > 0 else 0.0)
+	if state == "rev":
+		glow.a = 0.5 * clock / REV
+	elif state == "dazed" and _hot <= 0:
+		glow = Color(1, 0.96, 0.85, 0.12 + 0.10 * sin(clock * 16))
+	set_instance_shader_parameter("flash", glow)
 	call("_" + state, dt)
 	_shadow.position.y = 0.015 - position.y
 
@@ -92,14 +132,17 @@ func _run(where: Vector2, speed: float, dt: float) -> bool:
 # -- waiting politely ----------------------------------------------------------------
 func _stand(dt: float) -> void:
 	if not awake or not fights:
-		_face(reel.peppu.at)
+		if watch:
+			heading = watch[int(clock / 2.6) % watch.size()]
+		else:
+			_face(reel.peppu.at)
 		play("idle")
 		return
 	if clock > _linger:
 		clock = 0.0
 		_linger = randf_range(1.4, 2.6)
 		var away := (at - reel.peppu.at).angle() + randf_range(-0.8, 0.8)
-		_goal = reel.peppu.at + Vector2.from_angle(away) * randf_range(2.6, 4.2)
+		_goal = reel.peppu.at + Vector2.from_angle(away) * (randf_range(5.5, 8.5) if kind == "thrower" else randf_range(2.6, 4.2))
 	if _run(_goal, reel.pace * 0.8, dt) or clock > 1.2:
 		play("taunt")
 	_face(reel.peppu.at)
@@ -109,7 +152,6 @@ func _approach(dt: float) -> void:
 	_face(reel.peppu.at)
 	_run(reel.peppu.at, reel.pace, dt)
 	if at.distance_to(reel.peppu.at) < 1.45:
-		_warned = false
 		enter("attack", "punch", WINDUP)
 	elif clock > 4.0:
 		enter("stand")
@@ -130,18 +172,81 @@ func _attack(_dt: float) -> void:
 		enter("stand", "idle")
 
 
+func _throw(_dt: float) -> void:
+	_face(reel.peppu.at)
+	if not _warned:
+		_warned = true
+		reel.warn(self)
+	if landed():
+		reel.foe_throws(self)
+	if finished():
+		_linger = 0.3
+		enter("stand", "idle")
+
+
+## Stick in the air, hopping, going red: there is time to see it coming.
+func _rev(_dt: float) -> void:
+	_face(reel.peppu.at)
+	if not _warned:
+		_warned = true
+		reel.warn(self, true)
+	if clock > REV:
+		_dash = (reel.peppu.at - at).normalized()
+		_met = false
+		enter("charge", "run", 2.0)
+
+
+## In a line. Whatever he meets, he ends up seeing stars.
+func _charge(dt: float) -> void:
+	if not _met and at.distance_to(reel.peppu.at) < RAM:
+		_met = true
+		if reel.rammed(self):
+			_linger = 0.8
+			enter("stand", "idle")
+			return
+	if reel.is_free(at + _dash * CHARGE * dt, RADIUS):
+		at += _dash * CHARGE * dt
+		if clock > BREATH:
+			daze(1.2)
+	else:
+		reel.barged(self, _dash)
+		daze(2.2)
+
+
+## Seeing stars: he does nothing, and whatever hits him counts double.
+func daze(seconds: float) -> void:
+	enter("dazed", "hurt", 0.0)
+	_daze = seconds
+
+
+func _dazed(_dt: float) -> void:
+	t = 0.07 + 0.05 * sin(clock * 9)                     # rocking between the first two pictures of being hit
+	if clock > _daze:
+		_linger = 0.5
+		enter("stand", "idle")
+
+
 # -- being hit ------------------------------------------------------------------------
 ## Suffer a blow. way is the direction it came from, going outwards.
 func take(move: Dictionary, way: Vector2) -> void:
 	var air := state == "air"
+	var counts := 1.0
+	if air:
+		counts = move.get("in_air", 0.5)
+	elif state == "dazed":
+		counts = 2.0
 	awake = true
-	health -= move.damage * (0.5 if air else 1.0)
+	health -= move.damage * counts
 	if health <= 0:
 		alive = false
 	_hot = 0.1
+	if alive and state in ["rev", "charge"] and (move.light or move.get("soft", false)):
+		return                        # he has not even noticed
 	heading = (-way).angle()
 	var along: float = move.push[0]
 	var up: float = move.push[1]
+	if air and move.get("soft", false):               # a coconut knocks him further up
+		up = 3.0
 	if air and move.light:            # keep him up, an arm's length away
 		var hold := (reel.peppu.at + way * 1.7 - at) * 2.5
 		vel = Vector3(hold.x, maxf(0.8, 2.6 - 1.2 * position.y), hold.y)
@@ -160,7 +265,7 @@ func take(move: Dictionary, way: Vector2) -> void:
 		_bowling = move.bowls
 		_bowled.clear()
 		_bounces = 0
-	else:
+	elif state != "dazed":            # a dazed one stays dazed: that is what the parry was for
 		vel = Vector3(way.x * along, 0, way.y * along) * 1.6
 		enter("hurt", "hurt")
 

@@ -1,7 +1,8 @@
 extends Node
 ## The bot plays the corridor to the end, with no window:
-##   Godot_v4.8-stable_win64_console --headless --path godot --fixed-fps 60 res://tests/playthrough.tscn -- SEED
-## Exits 1 unless it wins, after a punch dialogue, with nobody left standing in a wall.
+##   Godot_v4.8-stable_win64_console --headless --path godot --fixed-fps 60 res://tests/playthrough.tscn -- SEED [slaps]
+## Exits 1 unless it wins, after a punch dialogue, with nobody left standing in a wall. With `slaps` the bot does nothing
+## but walk up and slap, and only says how that went.
 
 
 ## Every pad button reaches its action, and prompts change to match what is in the player's hands.
@@ -35,7 +36,8 @@ func _ready() -> void:
 	seed(int(OS.get_cmdline_user_args()[0]) if OS.get_cmdline_user_args() else 1)
 	var reel: Corridor = load("res://reels/reel_05_spy/corridor.tscn").instantiate()
 	add_child(reel)
-	reel.rehearse()
+	var only_slaps := "slaps" in OS.get_cmdline_user_args()
+	reel.rehearse(only_slaps)
 	var stuck := 0
 	var ticks := 0
 	while not reel.over and ticks < 60 * 120:
@@ -48,8 +50,8 @@ func _ready() -> void:
 				stuck += 1
 	if not reel.over:
 		print("at %s, facing %.1f, foes %s" % [reel.peppu.at, reel.peppu.heading, reel.foes.map(func(f): return [f.at, f.state, f.awake, f.alive])])
-	var ok: bool = reel.over == "won" and reel.stats.spoken > 0 and reel.golden and stuck == 0 and pad
-	print("%s: %s after %.0f s, health %.0f, stuck %d, pad %s, %s" % ["ok" if ok else "FAILED", reel.over, reel.age, reel.peppu.health, stuck, pad, reel.stats])
+	var ok: bool = only_slaps or reel.over == "won" and reel.stats.spoken > 0 and reel.golden and stuck == 0 and pad
+	print("%s: %s at x %.0f after %.0f s, health %.0f, stuck %d, pad %s, %s" % ["ok" if ok else "FAILED", reel.over, reel.peppu.at.x, reel.age, reel.peppu.health, stuck, pad, reel.stats])
 	reel.queue_free()
 	Sound.hush()
 	for i in 5:                                          # let the voices stop, or Godot reports them as leaks

@@ -91,6 +91,7 @@ Do **not** model realistic 3D characters from scratch. It breaks your visual ide
 - [x] Wire up `SubViewport` low-res scaling, basic SFX, hit-stop, screen shake, and one `MASS` **Punch Dialogue** trigger.
 - [ ] Test with **both keyboard and gamepad**. *(Mapping is tested with simulated events; a person with a real pad still has to try it.)*
 - **Built:** `godot/reels/reel_05_spy/` (GoldenEye turning into Doom when Peppu takes back his BGM). Play it with `Godot_v4.8-stable_win64 --path godot` (the name winget puts on PATH); check it with `pytest tests/test_godot.py`.
+- **Deeper combat (2026-12-23):** throwing coconuts, parry, a dodge that matters, throwers and chargers, cover, stage blood. See `docs/superpowers/specs/2026-12-23-reel-5-combat-design.md`. Hit sounds are still to be redone.
 - **Go/No-Go check:** Does it look genuinely unique (oil-painted sprites in retro 3D), feel snappy at 60 fps, and feel fast to edit? If **yes**, commit to Godot. If **no**, pivot back to fake 2.5D raycaster in `pygame-ce`.
 
 ### Phase 2 — Shared Core Systems *(~1 week)*

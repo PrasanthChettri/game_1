@@ -1,23 +1,24 @@
 extends Node
 ## Named actions for keyboard, mouse and gamepad, so that every reel asks for "light" and never for a key.
-## Names and keys follow the pygame build's mass/actions.py.
+## Names follow the pygame build's mass/actions.py; keys and buttons are laid out for a shooter.
 
 const KEYS := {
 	"up": [KEY_W, KEY_UP], "down": [KEY_S, KEY_DOWN], "left": [KEY_A], "right": [KEY_D],
 	"look_left": [KEY_LEFT], "look_right": [KEY_RIGHT],
-	"light": [KEY_J], "heavy": [KEY_K], "launch": [KEY_L], "special": [KEY_I, KEY_F], "dodge": [KEY_SPACE],
+	"light": [KEY_E, KEY_J], "heavy": [KEY_Q, KEY_K], "launch": [KEY_R, KEY_L], "special": [KEY_F, KEY_I], "dodge": [KEY_SPACE],
+	"throw": [KEY_U], "parry": [KEY_O],
 	"confirm": [KEY_ENTER, KEY_KP_ENTER], "pause": [KEY_ESCAPE], "full": [KEY_F11],
 }
-const MOUSE := {"light": MOUSE_BUTTON_LEFT, "heavy": MOUSE_BUTTON_RIGHT, "launch": MOUSE_BUTTON_MIDDLE}
+const MOUSE := {"throw": MOUSE_BUTTON_LEFT, "parry": MOUSE_BUTTON_RIGHT}
 const PAD := {
 	"light": JOY_BUTTON_X, "heavy": JOY_BUTTON_Y, "launch": JOY_BUTTON_B, "dodge": JOY_BUTTON_A,
-	"special": JOY_BUTTON_RIGHT_SHOULDER, "confirm": JOY_BUTTON_A, "pause": JOY_BUTTON_START,
+	"parry": JOY_BUTTON_LEFT_SHOULDER, "special": JOY_BUTTON_RIGHT_SHOULDER, "confirm": JOY_BUTTON_A, "pause": JOY_BUTTON_START,
 }
 const STICKS := {
 	"up": [JOY_AXIS_LEFT_Y, -1.0], "down": [JOY_AXIS_LEFT_Y, 1.0], "left": [JOY_AXIS_LEFT_X, -1.0], "right": [JOY_AXIS_LEFT_X, 1.0],
-	"look_left": [JOY_AXIS_RIGHT_X, -1.0], "look_right": [JOY_AXIS_RIGHT_X, 1.0],
+	"look_left": [JOY_AXIS_RIGHT_X, -1.0], "look_right": [JOY_AXIS_RIGHT_X, 1.0], "throw": [JOY_AXIS_TRIGGER_RIGHT, 1.0],
 }
-const PAD_LABEL := {"light": "X", "heavy": "Y", "launch": "B", "dodge": "A", "special": "RB", "confirm": "A", "pause": "START"}
+const PAD_LABEL := {"light": "X", "heavy": "Y", "launch": "B", "dodge": "A", "throw": "RT", "parry": "LB", "special": "RB", "confirm": "A", "pause": "START"}
 
 var pad := false                      # whether the last thing touched was a gamepad
 
