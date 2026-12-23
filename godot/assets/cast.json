@@ -1,0 +1,1369 @@
+{
+ "sheets": {
+  "velu_city": {
+   "camera": "city",
+   "scale": 33.941125496954285,
+   "dirs": 16,
+   "size": [
+    0.7,
+    2.0
+   ],
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 6,
+     "loop": true,
+     "dirs": 16,
+     "contact": -1
+    },
+    "run": {
+     "frames": 8,
+     "fps": 14,
+     "loop": true,
+     "dirs": 16,
+     "contact": -1
+    },
+    "punch": {
+     "frames": 6,
+     "fps": 18,
+     "loop": false,
+     "dirs": 16,
+     "contact": 3
+    },
+    "style": {
+     "frames": 12,
+     "fps": 12,
+     "loop": false,
+     "dirs": 16,
+     "contact": -1
+    },
+    "roll": {
+     "frames": 8,
+     "fps": 16,
+     "loop": false,
+     "dirs": 16,
+     "contact": -1
+    },
+    "tumble": {
+     "frames": 8,
+     "fps": 14,
+     "loop": true,
+     "dirs": 16,
+     "contact": -1
+    },
+    "land": {
+     "frames": 4,
+     "fps": 12,
+     "loop": false,
+     "dirs": 16,
+     "contact": -1
+    }
+   }
+  },
+  "husk_city": {
+   "camera": "city",
+   "scale": 33.941125496954285,
+   "dirs": 16,
+   "size": [
+    0.7,
+    1.9
+   ],
+   "anims": {
+    "idle": {
+     "frames": 4,
+     "fps": 5,
+     "loop": true,
+     "dirs": 16,
+     "contact": -1
+    },
+    "run": {
+     "frames": 8,
+     "fps": 14,
+     "loop": true,
+     "dirs": 16,
+     "contact": -1
+    },
+    "punch": {
+     "frames": 6,
+     "fps": 14,
+     "loop": false,
+     "dirs": 16,
+     "contact": 3
+    },
+    "tumble": {
+     "frames": 8,
+     "fps": 14,
+     "loop": true,
+     "dirs": 16,
+     "contact": -1
+    },
+    "down": {
+     "frames": 1,
+     "fps": 1.0,
+     "loop": false,
+     "dirs": 16,
+     "contact": -1
+    },
+    "taunt": {
+     "frames": 6,
+     "fps": 8,
+     "loop": true,
+     "dirs": 16,
+     "contact": -1
+    }
+   }
+  },
+  "man_city": {
+   "camera": "city",
+   "scale": 33.941125496954285,
+   "dirs": 16,
+   "size": [
+    0.6,
+    1.8
+   ],
+   "anims": {
+    "idle": {
+     "frames": 4,
+     "fps": 4,
+     "loop": true,
+     "dirs": 16,
+     "contact": -1
+    },
+    "walk": {
+     "frames": 8,
+     "fps": 10,
+     "loop": true,
+     "dirs": 16,
+     "contact": -1
+    },
+    "run": {
+     "frames": 8,
+     "fps": 14,
+     "loop": true,
+     "dirs": 16,
+     "contact": -1
+    },
+    "tumble": {
+     "frames": 8,
+     "fps": 14,
+     "loop": true,
+     "dirs": 16,
+     "contact": -1
+    },
+    "land": {
+     "frames": 4,
+     "fps": 10,
+     "loop": false,
+     "dirs": 16,
+     "contact": -1
+    },
+    "cheer": {
+     "frames": 8,
+     "fps": 10,
+     "loop": true,
+     "dirs": 16,
+     "contact": -1
+    }
+   }
+  },
+  "woman_city": {
+   "camera": "city",
+   "scale": 33.941125496954285,
+   "dirs": 16,
+   "size": [
+    0.6,
+    1.7
+   ],
+   "anims": {
+    "idle": {
+     "frames": 4,
+     "fps": 4,
+     "loop": true,
+     "dirs": 16,
+     "contact": -1
+    },
+    "walk": {
+     "frames": 8,
+     "fps": 10,
+     "loop": true,
+     "dirs": 16,
+     "contact": -1
+    },
+    "run": {
+     "frames": 8,
+     "fps": 14,
+     "loop": true,
+     "dirs": 16,
+     "contact": -1
+    },
+    "tumble": {
+     "frames": 8,
+     "fps": 14,
+     "loop": true,
+     "dirs": 16,
+     "contact": -1
+    },
+    "land": {
+     "frames": 4,
+     "fps": 10,
+     "loop": false,
+     "dirs": 16,
+     "contact": -1
+    },
+    "cheer": {
+     "frames": 8,
+     "fps": 10,
+     "loop": true,
+     "dirs": 16,
+     "contact": -1
+    }
+   }
+  },
+  "student_city": {
+   "camera": "city",
+   "scale": 33.941125496954285,
+   "dirs": 16,
+   "size": [
+    0.6,
+    1.7
+   ],
+   "anims": {
+    "idle": {
+     "frames": 4,
+     "fps": 4,
+     "loop": true,
+     "dirs": 16,
+     "contact": -1
+    },
+    "walk": {
+     "frames": 8,
+     "fps": 10,
+     "loop": true,
+     "dirs": 16,
+     "contact": -1
+    },
+    "run": {
+     "frames": 8,
+     "fps": 14,
+     "loop": true,
+     "dirs": 16,
+     "contact": -1
+    },
+    "tumble": {
+     "frames": 8,
+     "fps": 14,
+     "loop": true,
+     "dirs": 16,
+     "contact": -1
+    },
+    "land": {
+     "frames": 4,
+     "fps": 10,
+     "loop": false,
+     "dirs": 16,
+     "contact": -1
+    },
+    "cheer": {
+     "frames": 8,
+     "fps": 10,
+     "loop": true,
+     "dirs": 16,
+     "contact": -1
+    }
+   }
+  },
+  "uncle_city": {
+   "camera": "city",
+   "scale": 33.941125496954285,
+   "dirs": 16,
+   "size": [
+    0.7,
+    1.7
+   ],
+   "anims": {
+    "idle": {
+     "frames": 4,
+     "fps": 4,
+     "loop": true,
+     "dirs": 16,
+     "contact": -1
+    },
+    "walk": {
+     "frames": 8,
+     "fps": 10,
+     "loop": true,
+     "dirs": 16,
+     "contact": -1
+    },
+    "run": {
+     "frames": 8,
+     "fps": 14,
+     "loop": true,
+     "dirs": 16,
+     "contact": -1
+    },
+    "tumble": {
+     "frames": 8,
+     "fps": 14,
+     "loop": true,
+     "dirs": 16,
+     "contact": -1
+    },
+    "land": {
+     "frames": 4,
+     "fps": 10,
+     "loop": false,
+     "dirs": 16,
+     "contact": -1
+    },
+    "cheer": {
+     "frames": 8,
+     "fps": 10,
+     "loop": true,
+     "dirs": 16,
+     "contact": -1
+    }
+   }
+  },
+  "kamala_city": {
+   "camera": "city",
+   "scale": 33.941125496954285,
+   "dirs": 1,
+   "size": [
+    0.7,
+    1.7
+   ],
+   "anims": {
+    "pour": {
+     "frames": 10,
+     "fps": 8,
+     "loop": true,
+     "dirs": 1,
+     "contact": -1
+    }
+   }
+  },
+  "cow_city": {
+   "camera": "city",
+   "scale": 33.941125496954285,
+   "dirs": 16,
+   "size": [
+    2.0,
+    1.5
+   ],
+   "anims": {
+    "idle": {
+     "frames": 8,
+     "fps": 4,
+     "loop": true,
+     "dirs": 16,
+     "contact": -1
+    },
+    "walk": {
+     "frames": 8,
+     "fps": 6,
+     "loop": true,
+     "dirs": 16,
+     "contact": -1
+    }
+   }
+  },
+  "auto": {
+   "camera": "city",
+   "scale": 33.941125496954285,
+   "dirs": 48,
+   "size": [
+    2.8,
+    1.4,
+    1.8
+   ],
+   "anims": {
+    "drive": {
+     "frames": 1,
+     "fps": 1.0,
+     "loop": false,
+     "dirs": 48,
+     "contact": -1
+    },
+    "shadow": {
+     "frames": 1,
+     "fps": 1.0,
+     "loop": false,
+     "dirs": 48,
+     "contact": -1
+    },
+    "flip": {
+     "frames": 16,
+     "fps": 18,
+     "loop": true,
+     "dirs": 8,
+     "contact": -1
+    },
+    "wreck": {
+     "frames": 1,
+     "fps": 1.0,
+     "loop": false,
+     "dirs": 16,
+     "contact": -1
+    },
+    "velu": {
+     "frames": 1,
+     "fps": 1.0,
+     "loop": false,
+     "dirs": 48,
+     "contact": -1
+    },
+    "empty": {
+     "frames": 1,
+     "fps": 1.0,
+     "loop": false,
+     "dirs": 48,
+     "contact": -1
+    }
+   }
+  },
+  "lorry": {
+   "camera": "city",
+   "scale": 33.941125496954285,
+   "dirs": 48,
+   "size": [
+    8.0,
+    2.5,
+    3.4
+   ],
+   "anims": {
+    "drive": {
+     "frames": 1,
+     "fps": 1.0,
+     "loop": false,
+     "dirs": 48,
+     "contact": -1
+    },
+    "shadow": {
+     "frames": 1,
+     "fps": 1.0,
+     "loop": false,
+     "dirs": 48,
+     "contact": -1
+    },
+    "flip": {
+     "frames": 16,
+     "fps": 18,
+     "loop": true,
+     "dirs": 8,
+     "contact": -1
+    },
+    "wreck": {
+     "frames": 1,
+     "fps": 1.0,
+     "loop": false,
+     "dirs": 16,
+     "contact": -1
+    }
+   }
+  },
+  "jeep": {
+   "camera": "city",
+   "scale": 33.941125496954285,
+   "dirs": 48,
+   "size": [
+    4.5,
+    1.9,
+    2.0
+   ],
+   "anims": {
+    "drive": {
+     "frames": 1,
+     "fps": 1.0,
+     "loop": false,
+     "dirs": 48,
+     "contact": -1
+    },
+    "shadow": {
+     "frames": 1,
+     "fps": 1.0,
+     "loop": false,
+     "dirs": 48,
+     "contact": -1
+    },
+    "flip": {
+     "frames": 16,
+     "fps": 18,
+     "loop": true,
+     "dirs": 8,
+     "contact": -1
+    },
+    "wreck": {
+     "frames": 1,
+     "fps": 1.0,
+     "loop": false,
+     "dirs": 16,
+     "contact": -1
+    }
+   }
+  },
+  "sedan": {
+   "camera": "city",
+   "scale": 33.941125496954285,
+   "dirs": 48,
+   "size": [
+    4.3,
+    1.7,
+    1.5
+   ],
+   "anims": {
+    "drive": {
+     "frames": 1,
+     "fps": 1.0,
+     "loop": false,
+     "dirs": 48,
+     "contact": -1
+    },
+    "shadow": {
+     "frames": 1,
+     "fps": 1.0,
+     "loop": false,
+     "dirs": 48,
+     "contact": -1
+    },
+    "flip": {
+     "frames": 16,
+     "fps": 18,
+     "loop": true,
+     "dirs": 8,
+     "contact": -1
+    },
+    "wreck": {
+     "frames": 1,
+     "fps": 1.0,
+     "loop": false,
+     "dirs": 16,
+     "contact": -1
+    }
+   }
+  },
+  "bus": {
+   "camera": "city",
+   "scale": 33.941125496954285,
+   "dirs": 48,
+   "size": [
+    10.0,
+    2.5,
+    3.2
+   ],
+   "anims": {
+    "drive": {
+     "frames": 1,
+     "fps": 1.0,
+     "loop": false,
+     "dirs": 48,
+     "contact": -1
+    },
+    "shadow": {
+     "frames": 1,
+     "fps": 1.0,
+     "loop": false,
+     "dirs": 48,
+     "contact": -1
+    },
+    "flip": {
+     "frames": 16,
+     "fps": 18,
+     "loop": true,
+     "dirs": 8,
+     "contact": -1
+    },
+    "wreck": {
+     "frames": 1,
+     "fps": 1.0,
+     "loop": false,
+     "dirs": 16,
+     "contact": -1
+    }
+   }
+  },
+  "props": {
+   "camera": "city",
+   "scale": 33.941125496954285,
+   "dirs": 1,
+   "size": [
+    1.0,
+    1.0
+   ],
+   "anims": {
+    "coconut": {
+     "frames": 8,
+     "fps": 16,
+     "loop": true,
+     "dirs": 1,
+     "contact": -1
+    },
+    "cart": {
+     "frames": 1,
+     "fps": 1.0,
+     "loop": false,
+     "dirs": 1,
+     "contact": -1
+    },
+    "cart_broken": {
+     "frames": 1,
+     "fps": 1.0,
+     "loop": false,
+     "dirs": 1,
+     "contact": -1
+    },
+    "crate": {
+     "frames": 1,
+     "fps": 1.0,
+     "loop": false,
+     "dirs": 1,
+     "contact": -1
+    },
+    "pots": {
+     "frames": 1,
+     "fps": 1.0,
+     "loop": false,
+     "dirs": 1,
+     "contact": -1
+    },
+    "mango": {
+     "frames": 4,
+     "fps": 12,
+     "loop": true,
+     "dirs": 1,
+     "contact": -1
+    },
+    "banana": {
+     "frames": 4,
+     "fps": 12,
+     "loop": true,
+     "dirs": 1,
+     "contact": -1
+    },
+    "idli": {
+     "frames": 4,
+     "fps": 12,
+     "loop": true,
+     "dirs": 1,
+     "contact": -1
+    }
+   }
+  },
+  "fx": {
+   "camera": "flat",
+   "scale": 1.0,
+   "dirs": 1,
+   "size": [
+    120,
+    120
+   ],
+   "anims": {
+    "boom": {
+     "frames": 14,
+     "fps": 20,
+     "loop": false,
+     "dirs": 1,
+     "contact": -1
+    },
+    "dust": {
+     "frames": 8,
+     "fps": 14,
+     "loop": false,
+     "dirs": 1,
+     "contact": -1
+    },
+    "smoke": {
+     "frames": 10,
+     "fps": 10,
+     "loop": false,
+     "dirs": 1,
+     "contact": -1
+    },
+    "hit": {
+     "frames": 5,
+     "fps": 24,
+     "loop": false,
+     "dirs": 1,
+     "contact": -1
+    },
+    "fire": {
+     "frames": 8,
+     "fps": 12,
+     "loop": true,
+     "dirs": 1,
+     "contact": -1
+    }
+   }
+  },
+  "velu_brawl": {
+   "camera": "brawl",
+   "scale": 150.0,
+   "dirs": 1,
+   "size": [
+    0.8,
+    2.0
+   ],
+   "anims": {
+    "idle": {
+     "frames": 8,
+     "fps": 8,
+     "loop": true,
+     "dirs": 1,
+     "contact": -1
+    },
+    "walk": {
+     "frames": 8,
+     "fps": 12,
+     "loop": true,
+     "dirs": 1,
+     "contact": -1
+    },
+    "light1": {
+     "frames": 5,
+     "fps": 18,
+     "loop": false,
+     "dirs": 1,
+     "contact": 2
+    },
+    "light2": {
+     "frames": 5,
+     "fps": 18,
+     "loop": false,
+     "dirs": 1,
+     "contact": 2
+    },
+    "light3": {
+     "frames": 7,
+     "fps": 18,
+     "loop": false,
+     "dirs": 1,
+     "contact": 3
+    },
+    "heavy": {
+     "frames": 9,
+     "fps": 18,
+     "loop": false,
+     "dirs": 1,
+     "contact": 5
+    },
+    "launch": {
+     "frames": 8,
+     "fps": 18,
+     "loop": false,
+     "dirs": 1,
+     "contact": 3
+    },
+    "dodge": {
+     "frames": 8,
+     "fps": 18,
+     "loop": false,
+     "dirs": 1,
+     "contact": -1
+    },
+    "style": {
+     "frames": 14,
+     "fps": 14,
+     "loop": false,
+     "dirs": 1,
+     "contact": -1
+    },
+    "special": {
+     "frames": 12,
+     "fps": 12,
+     "loop": false,
+     "dirs": 1,
+     "contact": -1
+    },
+    "hurt": {
+     "frames": 4,
+     "fps": 14,
+     "loop": false,
+     "dirs": 1,
+     "contact": -1
+    },
+    "fall": {
+     "frames": 8,
+     "fps": 14,
+     "loop": false,
+     "dirs": 1,
+     "contact": -1
+    },
+    "getup": {
+     "frames": 7,
+     "fps": 12,
+     "loop": false,
+     "dirs": 1,
+     "contact": -1
+    },
+    "win": {
+     "frames": 10,
+     "fps": 8,
+     "loop": true,
+     "dirs": 1,
+     "contact": -1
+    }
+   }
+  },
+  "husk_brawl": {
+   "camera": "brawl",
+   "scale": 150.0,
+   "dirs": 1,
+   "size": [
+    0.8,
+    1.9
+   ],
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 7,
+     "loop": true,
+     "dirs": 1,
+     "contact": -1
+    },
+    "walk": {
+     "frames": 8,
+     "fps": 10,
+     "loop": true,
+     "dirs": 1,
+     "contact": -1
+    },
+    "attack": {
+     "frames": 10,
+     "fps": 14,
+     "loop": false,
+     "dirs": 1,
+     "contact": 6
+    },
+    "hurt": {
+     "frames": 4,
+     "fps": 14,
+     "loop": false,
+     "dirs": 1,
+     "contact": -1
+    },
+    "tumble": {
+     "frames": 10,
+     "fps": 16,
+     "loop": true,
+     "dirs": 1,
+     "contact": -1
+    },
+    "down": {
+     "frames": 1,
+     "fps": 1.0,
+     "loop": false,
+     "dirs": 1,
+     "contact": -1
+    },
+    "getup": {
+     "frames": 7,
+     "fps": 10,
+     "loop": false,
+     "dirs": 1,
+     "contact": -1
+    },
+    "taunt": {
+     "frames": 8,
+     "fps": 8,
+     "loop": true,
+     "dirs": 1,
+     "contact": -1
+    }
+   }
+  },
+  "tank_brawl": {
+   "camera": "brawl",
+   "scale": 150.0,
+   "dirs": 1,
+   "size": [
+    1.1,
+    2.0
+   ],
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 7,
+     "loop": true,
+     "dirs": 1,
+     "contact": -1
+    },
+    "walk": {
+     "frames": 8,
+     "fps": 10,
+     "loop": true,
+     "dirs": 1,
+     "contact": -1
+    },
+    "attack": {
+     "frames": 10,
+     "fps": 14,
+     "loop": false,
+     "dirs": 1,
+     "contact": 6
+    },
+    "hurt": {
+     "frames": 4,
+     "fps": 14,
+     "loop": false,
+     "dirs": 1,
+     "contact": -1
+    },
+    "tumble": {
+     "frames": 10,
+     "fps": 16,
+     "loop": true,
+     "dirs": 1,
+     "contact": -1
+    },
+    "down": {
+     "frames": 1,
+     "fps": 1.0,
+     "loop": false,
+     "dirs": 1,
+     "contact": -1
+    },
+    "getup": {
+     "frames": 7,
+     "fps": 10,
+     "loop": false,
+     "dirs": 1,
+     "contact": -1
+    },
+    "taunt": {
+     "frames": 8,
+     "fps": 8,
+     "loop": true,
+     "dirs": 1,
+     "contact": -1
+    }
+   }
+  },
+  "kesavan_brawl": {
+   "camera": "brawl",
+   "scale": 150.0,
+   "dirs": 1,
+   "size": [
+    1.2,
+    2.2
+   ],
+   "anims": {
+    "idle": {
+     "frames": 8,
+     "fps": 7,
+     "loop": true,
+     "dirs": 1,
+     "contact": -1
+    },
+    "walk": {
+     "frames": 8,
+     "fps": 9,
+     "loop": true,
+     "dirs": 1,
+     "contact": -1
+    },
+    "throw": {
+     "frames": 12,
+     "fps": 14,
+     "loop": false,
+     "dirs": 1,
+     "contact": 7
+    },
+    "windup": {
+     "frames": 8,
+     "fps": 10,
+     "loop": true,
+     "dirs": 1,
+     "contact": -1
+    },
+    "charge": {
+     "frames": 8,
+     "fps": 16,
+     "loop": true,
+     "dirs": 1,
+     "contact": -1
+    },
+    "stomp": {
+     "frames": 10,
+     "fps": 14,
+     "loop": false,
+     "dirs": 1,
+     "contact": 6
+    },
+    "dazed": {
+     "frames": 8,
+     "fps": 8,
+     "loop": true,
+     "dirs": 1,
+     "contact": -1
+    },
+    "hurt": {
+     "frames": 4,
+     "fps": 14,
+     "loop": false,
+     "dirs": 1,
+     "contact": -1
+    },
+    "laugh": {
+     "frames": 8,
+     "fps": 10,
+     "loop": true,
+     "dirs": 1,
+     "contact": -1
+    },
+    "rage": {
+     "frames": 14,
+     "fps": 12,
+     "loop": false,
+     "dirs": 1,
+     "contact": -1
+    }
+   }
+  },
+  "kesavan_rage_brawl": {
+   "camera": "brawl",
+   "scale": 150.0,
+   "dirs": 1,
+   "size": [
+    1.2,
+    2.2
+   ],
+   "anims": {
+    "idle": {
+     "frames": 8,
+     "fps": 7,
+     "loop": true,
+     "dirs": 1,
+     "contact": -1
+    },
+    "walk": {
+     "frames": 8,
+     "fps": 9,
+     "loop": true,
+     "dirs": 1,
+     "contact": -1
+    },
+    "throw": {
+     "frames": 12,
+     "fps": 14,
+     "loop": false,
+     "dirs": 1,
+     "contact": 7
+    },
+    "windup": {
+     "frames": 8,
+     "fps": 10,
+     "loop": true,
+     "dirs": 1,
+     "contact": -1
+    },
+    "charge": {
+     "frames": 8,
+     "fps": 16,
+     "loop": true,
+     "dirs": 1,
+     "contact": -1
+    },
+    "stomp": {
+     "frames": 10,
+     "fps": 14,
+     "loop": false,
+     "dirs": 1,
+     "contact": 6
+    },
+    "dazed": {
+     "frames": 8,
+     "fps": 8,
+     "loop": true,
+     "dirs": 1,
+     "contact": -1
+    },
+    "hurt": {
+     "frames": 4,
+     "fps": 14,
+     "loop": false,
+     "dirs": 1,
+     "contact": -1
+    },
+    "laugh": {
+     "frames": 8,
+     "fps": 10,
+     "loop": true,
+     "dirs": 1,
+     "contact": -1
+    },
+    "fall": {
+     "frames": 12,
+     "fps": 12,
+     "loop": false,
+     "dirs": 1,
+     "contact": -1
+    }
+   }
+  },
+  "brawl_props": {
+   "camera": "brawl",
+   "scale": 150.0,
+   "dirs": 1,
+   "size": [
+    0.35,
+    0.35
+   ],
+   "anims": {
+    "coconut": {
+     "frames": 8,
+     "fps": 16,
+     "loop": true,
+     "dirs": 1,
+     "contact": -1
+    },
+    "half": {
+     "frames": 4,
+     "fps": 12,
+     "loop": true,
+     "dirs": 1,
+     "contact": -1
+    },
+    "shell": {
+     "frames": 4,
+     "fps": 12,
+     "loop": true,
+     "dirs": 1,
+     "contact": -1
+    }
+   }
+  },
+  "husk_eye": {
+   "camera": "eye",
+   "scale": 75.0,
+   "dirs": 8,
+   "size": [
+    0.7,
+    1.9
+   ],
+   "anims": {
+    "idle": {
+     "frames": 4,
+     "fps": 5,
+     "loop": true,
+     "dirs": 8,
+     "contact": -1
+    },
+    "run": {
+     "frames": 8,
+     "fps": 14,
+     "loop": true,
+     "dirs": 8,
+     "contact": -1
+    },
+    "punch": {
+     "frames": 6,
+     "fps": 14,
+     "loop": false,
+     "dirs": 8,
+     "contact": 3
+    },
+    "hurt": {
+     "frames": 4,
+     "fps": 14,
+     "loop": false,
+     "dirs": 8,
+     "contact": -1
+    },
+    "tumble": {
+     "frames": 8,
+     "fps": 14,
+     "loop": true,
+     "dirs": 8,
+     "contact": -1
+    },
+    "down": {
+     "frames": 1,
+     "fps": 1.0,
+     "loop": false,
+     "dirs": 8,
+     "contact": -1
+    },
+    "taunt": {
+     "frames": 6,
+     "fps": 8,
+     "loop": true,
+     "dirs": 8,
+     "contact": -1
+    }
+   }
+  },
+  "velu_eye": {
+   "camera": "eye",
+   "scale": 75.0,
+   "dirs": 8,
+   "size": [
+    0.7,
+    2.0
+   ],
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 6,
+     "loop": true,
+     "dirs": 8,
+     "contact": -1
+    },
+    "tumble": {
+     "frames": 8,
+     "fps": 14,
+     "loop": true,
+     "dirs": 8,
+     "contact": -1
+    }
+   }
+  },
+  "cow_eye": {
+   "camera": "eye",
+   "scale": 75.0,
+   "dirs": 8,
+   "size": [
+    2.0,
+    1.5
+   ],
+   "anims": {
+    "idle": {
+     "frames": 8,
+     "fps": 4,
+     "loop": true,
+     "dirs": 8,
+     "contact": -1
+    }
+   }
+  }
+ },
+ "moves": {
+  "light1": {
+   "damage": 6,
+   "push": [
+    1.4,
+    0
+   ],
+   "stop": 0.055,
+   "shake": 4,
+   "mass": 2.0,
+   "reach": 1.6,
+   "light": true,
+   "bowls": false,
+   "then": "light2"
+  },
+  "light2": {
+   "damage": 7,
+   "push": [
+    1.8,
+    0
+   ],
+   "stop": 0.065,
+   "shake": 5,
+   "mass": 2.0,
+   "reach": 1.6,
+   "light": true,
+   "bowls": false,
+   "then": "light3"
+  },
+  "light3": {
+   "damage": 12,
+   "push": [
+    6.0,
+    3.9
+   ],
+   "stop": 0.11,
+   "shake": 10,
+   "mass": 4.0,
+   "reach": 1.6,
+   "light": true,
+   "bowls": false,
+   "then": "light1"
+  },
+  "heavy": {
+   "damage": 22,
+   "push": [
+    17.0,
+    4.2
+   ],
+   "stop": 0.17,
+   "shake": 17,
+   "mass": 6.0,
+   "reach": 1.85,
+   "light": false,
+   "bowls": true,
+   "then": "light1"
+  },
+  "launch": {
+   "damage": 11,
+   "push": [
+    0.7,
+    6.3
+   ],
+   "stop": 0.13,
+   "shake": 12,
+   "mass": 5.0,
+   "reach": 1.45,
+   "light": false,
+   "bowls": false,
+   "then": "light1"
+  },
+  "spoken": {
+   "damage": 64,
+   "push": [
+    12.0,
+    7.5
+   ],
+   "stop": 0.0,
+   "shake": 0,
+   "mass": 0.0,
+   "reach": 1.6,
+   "light": false,
+   "bowls": true,
+   "then": "light1"
+  }
+ },
+ "sounds": [
+  "slap",
+  "punch",
+  "heavy",
+  "whoosh",
+  "launch",
+  "thud",
+  "crash",
+  "boom",
+  "coconut",
+  "horn_auto",
+  "horn_lorry",
+  "moo",
+  "whistle",
+  "cheer",
+  "thunder",
+  "blip",
+  "select",
+  "rip",
+  "dhan",
+  "laugh",
+  "step",
+  "skid",
+  "phone",
+  "glass",
+  "style",
+  "pour",
+  "wind",
+  "meter_full",
+  "typewriter"
+ ],
+ "loops": [
+  "engine_auto",
+  "engine_lorry"
+ ],
+ "music": [
+  "title",
+  "street",
+  "chase",
+  "stall",
+  "brawl",
+  "boss",
+  "interval"
+ ]
+}

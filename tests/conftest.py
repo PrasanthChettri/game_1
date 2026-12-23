@@ -1,0 +1,18 @@
+import os
+import sys
+
+os.environ["SDL_VIDEODRIVER"] = "dummy"
+os.environ["SDL_AUDIODRIVER"] = "dummy"
+os.environ.setdefault("PYGAME_HIDE_SUPPORT_PROMPT", "1")
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+import pygame
+import pytest
+
+from mass.scene import SIZE
+
+
+@pytest.fixture(scope="session", autouse=True)
+def screen():
+    pygame.init()
+    return pygame.display.set_mode(SIZE)

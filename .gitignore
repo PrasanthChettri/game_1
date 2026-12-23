@@ -1,0 +1,10 @@
+# Python
+.venv/
+__pycache__/
+.pytest_cache/
+
+# finished animations kept by the bakers; rebuilt by baking
+bake/.cache/
+
+# Godot's import cache; rebuilt with --import
+godot/.godot/

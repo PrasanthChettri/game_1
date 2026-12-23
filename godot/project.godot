@@ -1,0 +1,37 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+
+config_version=5
+
+[application]
+
+config/name="HOT P"
+config/features=PackedStringArray("4.8", "Mobile")
+run/main_scene="res://reels/reel_05_spy/corridor.tscn"
+
+[autoload]
+
+Controls="*res://core/controls.gd"
+Sound="*res://core/audio_mgr.gd"
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="keep"
+
+[importer_defaults]
+
+; Sheets have one pixel between cells, so mipmaps and VRAM compression would smear them into each other.
+texture={
+"compress/mode": 0,
+"detect_3d/compress_to": 0,
+"mipmaps/generate": false
+}
+
+[rendering]
+
+renderer/rendering_method="mobile"
+textures/canvas_textures/default_texture_filter=1
